@@ -21,7 +21,7 @@ form.addEventListener('submit', async event => {
   input.removeAttribute('aria-invalid');
   try {
     await send('/api/access/redeem', { code: input.value });
-    window.location.assign('/?walkthrough=1');
+    window.location.assign('/');
   } catch (error) {
     status.textContent = error.message;
     input.setAttribute('aria-invalid', 'true');

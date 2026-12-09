@@ -6,7 +6,8 @@ import { hasAccessSession, redeemAccessCode } from '../server/access.js';
 const environment = {
   ACCESS_CODE: 'sample-visitor-code',
   ACCESS_CODE_SESSION_SECRET: 'test-only-signing-secret',
-  ZOOM_DECISIONS_API_KEY: 'test-only'
+  ZOOM_DECISIONS_API_KEY: 'test-only',
+  WALKTHROUGH_ENABLED: 'true'
 };
 
 test('shared code can be reused and signed sessions expire or fail verification', async () => {
@@ -53,9 +54,11 @@ test('hosted live demos require a shared code and automatic onboarding remains a
   const welcome = await send('/access');
   assert.equal(welcome.status, 200);
   assert.match(await welcome.text(), /Open demos/);
-  assert.match(await (await send('/access-page.js')).text(), /assign\('\/\?walkthrough=1'\)/);
+  assert.match(await (await send('/access-page.js')).text(), /assign\('\/'\)/);
 
-  assert.deepEqual(await (await send('/api/config')).json(), { liveAvailable: false, accessCodeRequired: true });
+  assert.deepEqual(await (await send('/api/config')).json(), {
+    liveAvailable: false, accessCodeRequired: true, walkthroughEnabled: false
+  });
   assert.equal((await send('/api/access/issue', post({}))).status, 404);
   assert.equal((await send('/api/decide', post({ mode: 'simulation', demo: 'route', text: 'Route me.' }))).status, 400);
   assert.equal((await send('/api/decide', post({ mode: 'live', demo: 'route', text: 'Route me.' }))).status, 403);
@@ -67,7 +70,9 @@ test('hosted live demos require a shared code and automatic onboarding remains a
     const redeem = await send('/api/access/redeem', post({ code }));
     assert.equal(redeem.status, 200);
     const headers = { Cookie: redeem.headers.get('Set-Cookie').split(';')[0] };
-    assert.deepEqual(await (await send('/api/config', { headers })).json(), { liveAvailable: true, accessCodeRequired: false });
+    assert.deepEqual(await (await send('/api/config', { headers })).json(), {
+      liveAvailable: true, accessCodeRequired: false, walkthroughEnabled: true
+    });
     const demos = await (await send('/', { headers })).text();
     assert.match(demos, /id="tabs"/);
     assert.doesNotMatch(demos, /Live Zoom API|Enter your access code/);

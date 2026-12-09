@@ -56,10 +56,7 @@ function setAccess(config) {
   if (!liveReady && activeDriver) activeDriver.destroy();
   if (!liveReady && guideStep >= 0) finishGuide();
   walkthrough.hidden = !liveReady || Boolean(activeDriver) || guideStep < 0;
-  if (liveReady && new URLSearchParams(location.search).get('walkthrough') === '1') {
-    history.replaceState(null, '', location.pathname);
-    startGuide();
-  }
+  if (liveReady && config.walkthroughEnabled === true) startGuide();
   setSubmitAvailability();
 }
 

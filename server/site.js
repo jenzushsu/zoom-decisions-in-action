@@ -33,12 +33,12 @@ export default {
         return response;
       }
       if (path.startsWith('/api/')) {
-        if (path === '/api/config' && request.method === 'GET') {
-          return apiResponse(200, { liveAvailable: Boolean(key) && unlocked, accessCodeRequired: Boolean(key) && !unlocked });
-        }
         return handleApi({
           path, method: request.method, contentType: request.headers.get('content-type'), stream: request.body
-        }, createZoomAdapter(unlocked ? env : {}), Boolean(key) && !unlocked);
+        }, createZoomAdapter(unlocked ? env : {}), {
+          accessCodeRequired: Boolean(key) && !unlocked,
+          walkthroughEnabled: unlocked && env.WALKTHROUGH_ENABLED === 'true'
+        });
       }
       const home = path === '/' || path === '/index.html';
       const normalizedPath = path === accessPath || (home && !unlocked) ? '/access.html' : home ? '/index.html' : path;

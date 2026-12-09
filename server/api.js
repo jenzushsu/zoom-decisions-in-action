@@ -2,9 +2,9 @@ export function apiResponse(status, body) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-export async function handleApi({ path, method, contentType, stream }, zoom, accessCodeRequired = false) {
+export async function handleApi({ path, method, contentType, stream }, zoom, { accessCodeRequired = false, walkthroughEnabled = false } = {}) {
   if (path === '/api/config' && method === 'GET') {
-    return apiResponse(200, { liveAvailable: zoom.available });
+    return apiResponse(200, { liveAvailable: zoom.available, accessCodeRequired, walkthroughEnabled });
   }
   if (path !== '/api/decide' || method !== 'POST') return apiResponse(404, { error: 'Not found.' });
   if (!contentType?.startsWith('application/json')) return apiResponse(415, { error: 'Expected JSON.' });

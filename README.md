@@ -20,6 +20,7 @@ The optional server settings in `.env` control where Node.js listens.
 | --- | --- |
 | `HOST` | The address the server listens on. The value in `.env.example` keeps access on the machine running the app. |
 | `PORT` | The HTTP port. If it is already in use, set a different port in `.env` and restart the server. |
+| `WALKTHROUGH_ENABLED` | Set to `true` to start the guided tour automatically when you open the app. Defaults to `false`. |
 
 The key stays in the server process. Keep `.env` out of source control.
 
@@ -52,7 +53,7 @@ These screenshots show the local app with example results.
 
 Open **Zoom request and response** below each demo to inspect the request and the result the app uses. The inspector summarizes image bytes and shows the measured time for the server to send the request and receive Zoom's complete response.
 
-Open `http://<HOST>:<PORT>/?walkthrough=1` for the guided tour. The microphone option uses browser speech recognition where supported and requires permission.
+The microphone option uses browser speech recognition where supported and requires permission.
 
 ## Zoom Decisions API
 

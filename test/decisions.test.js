@@ -22,7 +22,13 @@ test('Node serves the app and blocks unconfigured live calls', async () => {
   const server = buildServer({});
   assert.match((await request(server, 'GET', '/')).body, /Decisions in Action/);
   assert.equal((await request(server, 'GET', '/.env')).status, 404);
-  assert.deepEqual(JSON.parse((await request(server, 'GET', '/api/config')).body), { liveAvailable: false });
+  assert.deepEqual(JSON.parse((await request(server, 'GET', '/api/config')).body), {
+    liveAvailable: false, accessCodeRequired: false, walkthroughEnabled: false
+  });
+  const withWalkthrough = buildServer({ ZOOM_DECISIONS_API_KEY: 'test-only', WALKTHROUGH_ENABLED: 'true' });
+  assert.deepEqual(JSON.parse((await request(withWalkthrough, 'GET', '/api/config')).body), {
+    liveAvailable: true, accessCodeRequired: false, walkthroughEnabled: true
+  });
   const input = { demo: 'route', text: samples.route[0] };
   assert.equal((await request(server, 'POST', '/api/decide', { ...input, mode: 'simulation' })).status, 400);
   assert.equal((await request(server, 'POST', '/api/decide', { ...input, mode: 'live' })).status, 503);

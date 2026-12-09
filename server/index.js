@@ -15,7 +15,7 @@ export function buildServer(env = process.env, zoom = createZoomAdapter(env)) {
     if (path.startsWith('/api/')) {
       const response = await handleApi({
         path, method: req.method, contentType: req.headers['content-type'], stream: req.iterator({ destroyOnReturn: false })
-      }, zoom);
+      }, zoom, { walkthroughEnabled: env.WALKTHROUGH_ENABLED === 'true' });
       const headers = Object.fromEntries(response.headers);
       if (response.status === 413) headers.Connection = 'close';
       return res.writeHead(response.status, headers).end(await response.text());
