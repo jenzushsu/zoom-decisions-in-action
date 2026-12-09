@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access code · Decisions in Action</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/access-page.js"></script>
+</head>
+<body>
+  <main class="entry-shell" aria-labelledby="welcome-title">
+    <header class="hero entry-ribbon">
+      <div class="hero-copy">
+        <h1 id="welcome-title">Decisions in Action</h1>
+        <p class="tagline">Route. See. React. Act.</p>
+      </div>
+    </header>
+    <section class="demo access-panel" aria-labelledby="access-title">
+      <h2 id="access-title">Enter your access code</h2>
+      <form id="redeem">
+        <label class="field-label" for="access-code">Access code</label>
+        <input id="access-code" class="access-input" required type="text" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="access-status">
+        <p id="access-status" class="status" role="status"></p>
+        <button class="primary">Open demos</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

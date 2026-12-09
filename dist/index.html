@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four interactive demos for the Zoom Decisions API.">
+  <title>Decisions in Action</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-icon" data-icon="brand"></span> Decisions in Action</div>
+      <a class="access-link" id="access-link" href="/access" hidden>Enter access code</a>
+      <div class="mode" id="live-status" role="status" hidden>Zoom API unavailable</div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">Decisions in Action</h1>
+        <p class="tagline">Route. See. React. Act.</p>
+        <p class="intro">Try four live Zoom Decisions demos.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-core" data-icon="brand"></div>
+        <div class="art-tile tile-route" data-icon="route"></div><div class="art-tile tile-see" data-icon="see"></div>
+        <div class="art-tile tile-react" data-icon="react"></div><div class="art-tile tile-act" data-icon="act"></div>
+      </div>
+    </section>
+    <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title" hidden>
+      <div>
+        <h2 id="walkthrough-title" tabindex="-1">Demo guide</h2>
+        <p id="walkthrough-instruction"></p>
+      </div>
+      <div class="walkthrough-actions">
+        <button type="button" class="secondary" id="walkthrough-exit" hidden>Exit walkthrough</button>
+        <button type="button" class="primary" id="walkthrough-next">Next</button>
+      </div>
+    </section>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Demonstrations"></nav>
+    <section id="demo" class="demo" role="tabpanel" tabindex="0"></section>
+    <details class="inspector">
+      <summary><span data-icon="code"></span> Zoom request and response</summary>
+      <h3 class="inspector-heading">Request fields</h3>
+      <dl id="request-fields" class="request-fields"></dl>
+      <h3 class="inspector-heading">Questions</h3>
+      <div id="request-questions" class="request-questions"></div>
+      <p id="inspection-note">Run this demo to see its request body and decision.</p>
+      <div id="inspection" class="inspection" hidden>
+        <div><h3>Zoom request body</h3><pre id="request"></pre></div>
+        <div><h3>Normalized decision</h3><pre id="response"></pre></div>
+      </div>
+    </details>
+    <footer><span>Decisions in Action</span><a href="https://developers.zoom.us/docs/ai-services/decisions/" target="_blank" rel="noopener noreferrer">Zoom Decisions documentation</a></footer>
+  </main>
+</body>
+</html>

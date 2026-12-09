@@ -1,0 +1,13 @@
+{
+  "name": "decisions-in-action",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "npm run build:site && node --test test/*.test.js",
+    "build:site": "node scripts/build-site.js"
+  }
+}
